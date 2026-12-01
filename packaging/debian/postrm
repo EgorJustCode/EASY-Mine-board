@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+  DATA=/var/lib/easy-mine-board
+  if [ "$DATA" = "/var/lib/easy-mine-board" ] && [ -d "$DATA" ]; then
+    rm -rf "$DATA"
+  fi
+  rm -rf /etc/easy-mine-board
+  if getent passwd easy-mine >/dev/null; then
+    deluser --system easy-mine >/dev/null 2>&1 || true
+  fi
+  if getent group easy-mine >/dev/null; then
+    delgroup --system easy-mine >/dev/null 2>&1 || true
+  fi
+fi
+
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl daemon-reload || true
+fi
+
+exit 0

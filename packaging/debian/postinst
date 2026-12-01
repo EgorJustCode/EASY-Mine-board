@@ -1,0 +1,36 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+  if ! getent group easy-mine >/dev/null; then
+    addgroup --system easy-mine
+  fi
+  if ! getent passwd easy-mine >/dev/null; then
+    adduser --system --ingroup easy-mine --home /var/lib/easy-mine-board \
+      --no-create-home --shell /usr/sbin/nologin --gecos "EASY Mine Board" easy-mine
+  fi
+  install -d -o easy-mine -g easy-mine -m 0750 /var/lib/easy-mine-board
+  install -d -o root -g easy-mine -m 0750 /etc/easy-mine-board
+  if [ ! -f /etc/easy-mine-board/config.json ]; then
+    cp /usr/share/easy-mine-board/config.default.json /etc/easy-mine-board/config.json
+    chown root:easy-mine /etc/easy-mine-board/config.json
+    chmod 0640 /etc/easy-mine-board/config.json
+  fi
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload || true
+    systemctl enable easy-mine-board.service || true
+    systemctl restart easy-mine-board.service || true
+  fi
+  i=0
+  while [ "$i" -lt 10 ] && [ ! -f /var/lib/easy-mine-board/initial-password ]; do
+    i=$((i + 1))
+    sleep 1
+  done
+  echo "Panel on this computer: http://127.0.0.1:8790"
+  if [ -f /var/lib/easy-mine-board/initial-password ]; then
+    echo "First login: sudo cat /var/lib/easy-mine-board/initial-password"
+  fi
+  echo "The owner can also open the panel from the local network. It does not open router ports."
+fi
+
+exit 0

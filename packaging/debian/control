@@ -1,0 +1,14 @@
+Package: easy-mine-board
+Version: 1.0.0
+Section: games
+Priority: optional
+Architecture: all
+Maintainer: EASY Mine Board <packaging@easy-mine-board.invalid>
+Depends: python3 (>= 3.11), python3-minimal, adduser, ca-certificates, openssl
+Recommends: openjdk-21-jre-headless | openjdk-25-jre-headless
+Installed-Size: SIZE
+Description: local Minecraft server panel
+ EASY Mine Board manages a Minecraft server from a web panel on the
+ local network. The owner signs in there. Other people need a
+ 30-character invite token. Public clients are refused, and the home
+ router does not need a forwarded port.

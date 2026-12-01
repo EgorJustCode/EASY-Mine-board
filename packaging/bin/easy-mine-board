@@ -1,0 +1,4 @@
+#!/bin/sh
+export PYTHONPATH="/usr/share/easy-mine-board${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONDONTWRITEBYTECODE=1
+exec /usr/bin/python3 -m easy_mine_board "$@"

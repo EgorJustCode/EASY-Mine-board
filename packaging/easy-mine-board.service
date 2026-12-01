@@ -1,0 +1,36 @@
+[Unit]
+Description=EASY Mine Board local Minecraft panel
+Documentation=file:///usr/share/doc/easy-mine-board/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=easy-mine
+Group=easy-mine
+ExecStart=/usr/bin/easy-mine-board serve
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/easy-mine-board
+StateDirectory=easy-mine-board
+ConfigurationDirectory=easy-mine-board
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
